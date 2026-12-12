@@ -87,7 +87,11 @@ end
 
 local function render()
     if data.IDA == nil and data.VOLTA == nil then
-        ui:show_text("Carregando horários..." .. (pending > 0 and " …" or ""))
+        if pending > 0 then
+            ui:show_text("Carregando horários... …")
+        else
+            ui:show_text("Erro ao carregar horários\nToque para tentar novamente")
+        end
         return
     end
 
